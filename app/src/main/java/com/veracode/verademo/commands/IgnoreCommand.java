@@ -46,6 +46,11 @@ public class IgnoreCommand implements BlabberCommand {
 			logger.info(sqlQuery);
 			sqlStatement.execute(sqlQuery);
 			/* END EXAMPLE VULNERABILITY */
+			/* START : Intentional SQL Injection */
+			sqlStatement.execute(
+				"Update users SET blab_nam = '" + blabberUsername + "' WHERE username = '" + username + "'"
+			);
+			/* End : Intentional SQL Injection */
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
